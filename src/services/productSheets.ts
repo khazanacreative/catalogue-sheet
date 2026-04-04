@@ -30,6 +30,7 @@ function slugify(text: string): string {
  */
 function parseRows(rows: any[][], category: string): Product[] {
   return rows
+    .slice(1) // ⬅️ skip header
     .filter((row) => row && row.length >= 2 && row[1])
     .map((row) => {
       const name = String(row[1] || "");
