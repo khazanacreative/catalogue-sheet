@@ -12,7 +12,8 @@ export default function Navbar() {
 
   const navLinks = [
     { name: t.home, href: "/" },
-    { name: t.blog, href: "/blog" },
+    { name: t.products, href: "/products" },
+    { name: t.blog, href: "/blog" },    
   ];
 
   return (
@@ -21,7 +22,7 @@ export default function Navbar() {
         <div className="flex justify-between h-16 items-center">
           <Link to="/" className="flex items-center gap-2 text-primary font-black text-xl tracking-tight">
             <BookOpen className="w-5 h-5" />
-            <span>Sheet Blog</span>
+            <span>Sheet Catalog</span>
           </Link>
 
           {/* Desktop Nav */}
