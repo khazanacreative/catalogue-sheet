@@ -30,8 +30,10 @@ function slugify(text: string): string {
  */
 function parseRows(rows: any[][], category: string): Product[] {
   return rows
-    .slice(1) // ⬅️ skip header
-    .filter((row) => row && row.length >= 2 && row[1])
+    .filter((row) => {
+        const val = String(row[1] || "").toLowerCase();
+        return val && val !== "name"
+        })
     .map((row) => {
       const name = String(row[1] || "");
       return {
@@ -75,10 +77,12 @@ async function fetchSheet(sheetName: string): Promise<Product[]> {
     const jsonText = text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1);
     const jsonData = JSON.parse(jsonText);
     const gvizRows = jsonData.table.rows || [];
-    return gvizRows.map((row: any) => {
-      const c = row.c;
-      const name = String(c[1]?.v ?? "");
-      return {
+    return gvizRows
+    .map((row: any) => {
+        const c = row.c;
+        const name = String(c[1]?.v ?? "").trim();
+
+        return {
         id: String(c[0]?.v ?? ""),
         name,
         price: String(c[2]?.v ?? "0"),
@@ -87,8 +91,18 @@ async function fetchSheet(sheetName: string): Promise<Product[]> {
         description: String(c[5]?.v ?? ""),
         slug: String(c[6]?.v ?? "") || slugify(name),
         category: sheetName,
-      };
+        };
+    })
+    .filter((item) => {
+    const n = item.name.toLowerCase().trim();
+
+    return (
+        n &&
+        !n.includes("name") &&
+        !n.includes("nama")
+    );
     });
+
   } catch (e) {
     console.warn(`GViz error for ${sheetName}:`, e);
   }
