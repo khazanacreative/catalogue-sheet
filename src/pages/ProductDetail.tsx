@@ -41,20 +41,6 @@ export default function ProductDetail() {
     return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", minimumFractionDigits: 0 }).format(num);
   };
 
-  const handleBuyWhatsApp = () => {
-    if (!product) return;
-
-    const phone = (product.wa_number || "6282245767700").replace(/[^0-9]/g, "");
-
-    let message = `Halo, saya tertarik dengan produk *${product.name}* (${formatPrice(product.price)})`;
-
-    if (selectedColor) message += `\nWarna: ${selectedColor}`;
-    if (selectedSize) message += `\nUkuran: ${selectedSize}`;
-
-    const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-
-    window.open(url, "_blank");
-  };
 
   const images = product?.images.length ? product.images : product?.image_url ? [product.image_url] : [];
 
@@ -227,7 +213,7 @@ export default function ProductDetail() {
 
             {/* WhatsApp Buy Button */}
             <a
-              href={`https://wa.me/${(product.wa_number || "6282245767700").replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
+              href={`https://api.whatsapp.com/send?phone=${(product.wa_number || "6282245767700").replace(/[^0-9]/g, "")}&text=${encodeURIComponent(
                 `Halo, saya tertarik dengan produk *${product.name}* (${formatPrice(product.price)})` +
                 (selectedColor ? `\nWarna: ${selectedColor}` : "") +
                 (selectedSize ? `\nUkuran: ${selectedSize}` : "")

@@ -29,7 +29,7 @@ export default function Footer() {
                 : "Trusted online store for quality apparel, socks, bags, souvenirs, and premium t-shirts."}
             </p>
             <a
-              href={`https://wa.me/${STORE_INFO.waNumber}`}
+              href={`https://api.whatsapp.com/send?phone=${STORE_INFO.waNumber}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-sm font-bold text-[hsl(142,70%,45%)] hover:text-[hsl(142,70%,40%)] transition-colors"
