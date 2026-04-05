@@ -182,7 +182,7 @@ export default function Home() {
               {lang === "id" ? "Lihat Produk" : "View Products"} <ArrowRight className="w-4 h-4" />
             </Link>
             <a
-              href="https://api.whatsapp.com/send?phone=6282245767700&text=Halo%2C%20saya%20tertarik%20dengan%20produk%20Anda"
+              href="https://api.whatsapp.com/send/?phone=6282245767700&text=Halo%2C%20saya%20tertarik%20dengan%20produk%20Anda"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-[hsl(142,70%,45%)] text-white px-10 py-4 font-bold hover:bg-[hsl(142,70%,40%)] transition-colors text-sm uppercase tracking-wider"

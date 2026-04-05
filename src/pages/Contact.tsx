@@ -49,7 +49,7 @@ export default function Contact() {
 
             {/* WhatsApp CTA */}
             <a
-              href={`https://api.whatsapp.com/send?phone=${CONTACT_INFO.waNumber}&text=${encodeURIComponent(
+              href={`https://api.whatsapp.com/send/?phone=${CONTACT_INFO.waNumber}&text=${encodeURIComponent(
                 lang === "id" ? "Halo, saya ingin bertanya tentang produk Anda." : "Hello, I'd like to ask about your products."
               )}`}
               target="_blank"

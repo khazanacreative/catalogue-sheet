@@ -11,7 +11,7 @@ Gunakan protocol `https://api.whatsapp.com/send` sebagai alternatif yang lebih r
 ### Perubahan
 
 **1. Semua file yang menggunakan link WhatsApp** (`Footer.tsx`, `Home.tsx`, `Contact.tsx`, `ProductDetail.tsx`):
-- Ganti format URL dari `https://wa.me/{number}` menjadi `https://api.whatsapp.com/send?phone={number}&text=...`
+- Ganti format URL dari `https://wa.me/{number}` menjadi `https://api.whatsapp.com/send/?phone={number}&text=...`
 - Format `api.whatsapp.com` lebih konsisten membuka aplikasi desktop ketika tersedia
 
 **2. `ProductDetail.tsx`** — perbaikan tambahan:
