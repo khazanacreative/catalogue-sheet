@@ -8,6 +8,7 @@ import Blog from "./pages/Blog";
 import PostDetail from "./pages/PostDetail";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
+import Contact from "./pages/Contact";
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
                 <Route path="/blog/:slug" element={<PostDetail />} />
                 <Route path="/products" element={<Products />} />
                 <Route path="/products/:slug" element={<ProductDetail />} />
+                <Route path="/contact" element={<Contact />} />
               </Routes>
             </main>
             <Footer />

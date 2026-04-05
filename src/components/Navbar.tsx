@@ -13,7 +13,8 @@ export default function Navbar() {
   const navLinks = [
     { name: t.home, href: "/" },
     { name: t.products, href: "/products" },
-    { name: t.blog, href: "/blog" },    
+    { name: t.blog, href: "/blog" },
+    { name: t.contact, href: "/contact" },
   ];
 
   return (

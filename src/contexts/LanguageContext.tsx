@@ -39,6 +39,7 @@ const translations = {
     noProducts: "Belum ada produk yang ditemukan.",
     viewDetail: "Lihat Detail",
     productDescription: "Deskripsi Produk",
+    contact: "Kontak",
   },
   en: {
     home: "Home",
@@ -76,6 +77,7 @@ const translations = {
     noProducts: "No products found.",
     viewDetail: "View Detail",
     productDescription: "Product Description",
+    contact: "Contact",
   },
 };
 

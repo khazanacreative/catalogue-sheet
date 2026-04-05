@@ -10,9 +10,9 @@ export interface GPost {
 }
 
 const SHEETS_CONFIG = {
-  apiKey: import.meta.env.VITE_GOOGLE_SHEETS_API_KEY || "AIzaSyCOqjPQ25AD-pT0-2tsEYuD2uv3z77nM6M",
-  spreadsheetId: import.meta.env.VITE_SPREADSHEET_ID || "15UfOU_7siIOqSZdgMMnLsE1wixHT5eXbI_g28h72mTk",
-  sheetName: import.meta.env.VITE_SHEET_NAME || "Sheet1",
+  apiKey: import.meta.env.VITE_GOOGLE_SHEETS_API_KEY || "AIzaSyCchtBn4Xt0Lq8HaY7bife82s_XryIgkxU",
+  spreadsheetId: import.meta.env.VITE_SPREADSHEET_ID || "17nzSLK0wuYpSOdTLBfGwY-ygTEODqSo6jxtt0Bxv7S4",
+  sheetName: import.meta.env.VITE_SHEET_NAME || "Blog",
 };
 
 const MOCK_POSTS: GPost[] = [

@@ -5,6 +5,7 @@ import { googleSheetsService, GPost } from "@/src/services/googleSheets";
 import { Loader2, Calendar, User, ArrowLeft } from "lucide-react";
 import { motion } from "motion/react";
 import { useLanguage } from "@/src/contexts/LanguageContext";
+import MarkdownContent from "@/src/components/MarkdownContent";
 
 export default function PostDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -99,12 +100,7 @@ export default function PostDetail() {
             </div>
           )}
 
-          <div className="prose prose-invert prose-lg max-w-none text-muted-foreground leading-relaxed
-              prose-headings:text-foreground prose-headings:font-bold
-              prose-a:text-primary prose-a:no-underline hover:prose-a:underline
-              prose-img:rounded prose-strong:text-foreground whitespace-pre-wrap">
-            {post.content}
-          </div>
+          <MarkdownContent content={post.content} />
         </article>
       </motion.div>
     </div>
