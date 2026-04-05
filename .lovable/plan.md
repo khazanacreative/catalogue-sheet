@@ -1,52 +1,26 @@
 
-Ringkasan masalah:
-- Dari console: `Google Sheets API Key or Spreadsheet ID is missing`.
-- Snapshot network tidak menunjukkan request ke endpoint Google Sheets, jadi proses berhenti sebelum fetch data.
-- Di kode repo saat ini (`src/services/googleSheets.ts`) pesan log itu tidak ada, artinya preview kemungkinan masih menjalankan bundle lama atau konfigurasi runtime yang belum membawa `VITE_*`.
-- File `.env` tidak ada di root, sementara kode bergantung ke `import.meta.env.VITE_*`, jadi nilai bisa kosong di preview/publish.
 
-Rencana implementasi:
-1. Stabilkan sumber konfigurasi spreadsheet
-   - Di `src/services/googleSheets.ts`, tambahkan default config (API key, spreadsheet ID, sheet name) dari data yang Anda beri.
-   - Tetap support `import.meta.env.VITE_*` sebagai override kalau nanti diset.
+## Perbaikan Link WhatsApp untuk Kompatibilitas Desktop
 
-2. Perkuat alur pengambilan data
-   - Urutan fetch:
-     1) Google Sheets API v4 (dengan API key),
-     2) fallback GViz public,
-     3) fallback mock data hanya jika keduanya gagal.
-   - Tambahkan validasi/normalisasi row agar data kosong tidak merusak render.
+### Masalah
+Link `https://wa.me/...` kadang hanya membuka WhatsApp Web di browser, bukan WhatsApp Desktop, tergantung pengaturan browser pengguna.
 
-3. Buat error jadi lebih jelas
-   - Di `src/pages/Blog.tsx`, ganti pesan error generik jadi kategoris:
-     - config tidak ada,
-     - 403 API key blocked,
-     - spreadsheet belum public/publish,
-     - parsing gagal.
-   - Sertakan detail teknis ringan untuk debugging (status code + endpoint).
+### Solusi
+Gunakan protocol `https://api.whatsapp.com/send` sebagai alternatif yang lebih reliabel untuk desktop, atau tambahkan fallback `whatsapp://send` untuk memicu deep link ke aplikasi desktop.
 
-4. Pastikan tampilan terbaru tetap aktif
-   - Verifikasi `/` tetap memakai Home maskulin terbaru.
-   - Samakan tema `Blog`, `Navbar`, dan `Footer` agar konsisten dengan Home terbaru (sekarang masih dominan gaya lama/terang).
+### Perubahan
 
-5. Validasi end-to-end
-   - Uji `/blog` menampilkan konten asli dari spreadsheet.
-   - Uji detail `/blog/:slug`.
-   - Uji preview URL dan published URL agar tidak ada mismatch bundle lama vs kode terbaru.
+**1. Semua file yang menggunakan link WhatsApp** (`Footer.tsx`, `Home.tsx`, `Contact.tsx`, `ProductDetail.tsx`):
+- Ganti format URL dari `https://wa.me/{number}` menjadi `https://api.whatsapp.com/send?phone={number}&text=...`
+- Format `api.whatsapp.com` lebih konsisten membuka aplikasi desktop ketika tersedia
 
-Detail teknis:
-- File utama: `src/services/googleSheets.ts` (resolver config + parser API/GViz + error typing).
-- File UI: `src/pages/Blog.tsx`, `src/pages/PostDetail.tsx` (error state yang lebih informatif).
-- Konsistensi UI: `src/components/Navbar.tsx`, `src/components/Footer.tsx`, opsional `src/App.tsx` untuk background global.
+**2. `ProductDetail.tsx`** — perbaikan tambahan:
+- Hapus fungsi `handleBuyWhatsApp` yang menggunakan `window.open()` (rentan diblokir pop-up blocker)
+- Sudah menggunakan tag `<a>` langsung, jadi cukup update URL format-nya saja
 
-Output yang diharapkan:
-- Blog tidak lagi gagal karena env kosong.
-- Konten spreadsheet tampil stabil.
-- Jika ada gangguan API/permission, penyebabnya langsung jelas.
-- Home dan Blog konsisten dengan tampilan terbaru.
-<lov-actions>
-<lov-suggestion message="Test the blog flow end-to-end on preview and published URLs: open /blog, verify posts load from the spreadsheet, and open one post detail by slug.">Verify that it works</lov-suggestion>
-<lov-suggestion message="Implement robust Google Sheets config fallback in src/services/googleSheets.ts using your provided API key, spreadsheet ID, and sheet name as defaults when VITE env values are missing.">Stabilize Sheets Config</lov-suggestion>
-<lov-suggestion message="Improve Blog error handling to show specific causes (missing config, 403 API blocked, public access issue, parsing failure) instead of one generic message.">Improve Error Messages</lov-suggestion>
-<lov-suggestion message="Make Blog, Navbar, and Footer fully consistent with the latest masculine dark theme used on Home while keeping spreadsheet data rendering intact.">Sync Latest Theme</lov-suggestion>
-</lov-actions>
+### File yang diubah
+- `src/components/Footer.tsx`
+- `src/pages/Home.tsx`
+- `src/pages/Contact.tsx`
+- `src/pages/ProductDetail.tsx`
+
