@@ -5,6 +5,7 @@ import { productSheetsService, Product } from "@/src/services/productSheets";
 import { Loader2, Package, Tag } from "lucide-react";
 import { useLanguage } from "@/src/contexts/LanguageContext";
 import { cn } from "@/src/lib/utils";
+import { CATALOG_ITEMS } from "@/src/data/catalogProducts";
 
 const PRODUCTS_PER_PAGE = 9;
 
@@ -78,6 +79,34 @@ export default function Products() {
           <h1 className="text-4xl font-black tracking-tight">{t.ourProducts}</h1>
           <p className="text-muted-foreground text-lg">{t.productsSubtitle}</p>
         </header>
+
+        {/* Catalog highlight: ready + coming soon */}
+        <section className="grid md:grid-cols-2 gap-px bg-border border border-border">
+          <div className="bg-background p-6 space-y-4">
+            <p className="text-[10px] uppercase tracking-[0.25em] text-primary">Ready</p>
+            <h2 className="text-xl font-light tracking-tight">Produk Tersedia</h2>
+            <ul className="space-y-2 text-sm">
+              {CATALOG_ITEMS.filter((c) => c.status === "ready").map((c) => (
+                <li key={c.name} className="flex items-center justify-between border-b border-border/50 pb-2">
+                  <span>{c.name}</span>
+                  <span className="text-[10px] uppercase tracking-wider text-muted-foreground">{c.category}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="bg-background p-6 space-y-4">
+            <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Coming Soon</p>
+            <h2 className="text-xl font-light tracking-tight">Akan Release</h2>
+            <ul className="space-y-2 text-sm">
+              {CATALOG_ITEMS.filter((c) => c.status === "coming-soon").map((c) => (
+                <li key={c.name} className="flex items-center justify-between border-b border-border/50 pb-2">
+                  <span className="text-muted-foreground">{c.name}</span>
+                  <span className="text-[10px] uppercase tracking-wider text-primary/70">Soon</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
         {/* Category Filter */}
         <div className="flex flex-wrap gap-2">
