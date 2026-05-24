@@ -1,195 +1,193 @@
-import { ReactNode } from "react";
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Shirt, Footprints, ShoppingBag, Gift, MessageCircle, Truck, Shield, Star, Phone } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/src/contexts/LanguageContext";
-import heroImage from "@/src/assets/hero-image.jpg";
+import { CATALOG_ITEMS } from "@/src/data/catalogProducts";
 
-const CATEGORIES = [
-  { name: "Apparel", icon: Shirt, descId: "Jaket, hoodie, dan pakaian berkualitas", descEn: "Jackets, hoodies, and quality clothing" },
-  { name: "Sock", icon: Footprints, descId: "Kaos kaki nyaman untuk segala aktivitas", descEn: "Comfortable socks for every activity" },
-  { name: "Bag", icon: ShoppingBag, descId: "Tas stylish untuk kebutuhan sehari-hari", descEn: "Stylish bags for everyday needs" },
-  { name: "Suvenir", icon: Gift, descId: "Suvenir unik untuk kenang-kenangan", descEn: "Unique souvenirs for memorabilia" },
-  { name: "T-shirt", icon: Shirt, descId: "Kaos premium dengan desain menarik", descEn: "Premium t-shirts with attractive designs" },
-];
-
-const SERVICES = [
-  { icon: Truck, titleId: "Pengiriman Cepat", titleEn: "Fast Shipping", descId: "Pengiriman ke seluruh Indonesia dengan estimasi 2-5 hari kerja", descEn: "Shipping across Indonesia with 2-5 business days estimate" },
-  { icon: Shield, titleId: "Garansi Produk", titleEn: "Product Guarantee", descId: "Jaminan kualitas produk dan pengembalian jika tidak sesuai", descEn: "Product quality guarantee and returns if not as described" },
-  { icon: MessageCircle, titleId: "Konsultasi via WA", titleEn: "WA Consultation", descId: "Tanya langsung via WhatsApp untuk rekomendasi produk terbaik", descEn: "Ask directly via WhatsApp for the best product recommendations" },
-  { icon: Star, titleId: "Produk Berkualitas", titleEn: "Quality Products", descId: "Bahan premium pilihan dengan Quality Control ketat", descEn: "Selected premium materials with strict Quality Control" },
-];
+const READY_PREVIEW = CATALOG_ITEMS.filter((p) => p.status === "ready").slice(0, 4);
+const COMING_PREVIEW = CATALOG_ITEMS.filter((p) => p.status === "coming-soon").slice(0, 3);
 
 export default function Home() {
-  const { t, lang } = useLanguage();
+  const { lang } = useLanguage();
 
   return (
     <div className="bg-background text-foreground min-h-screen">
-      {/* Hero Section */}
-      <section className="relative py-28 overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
-              className="space-y-8"
-            >
-              <div className="inline-block px-4 py-1.5 bg-primary/10 border border-primary/30 rounded text-primary text-xs font-mono uppercase tracking-widest">
-                {lang === "id" ? "Toko Online Terpercaya" : "Trusted Online Store"}
-              </div>
-              <h1 className="text-5xl md:text-7xl font-black tracking-tight leading-[0.95]">
-                {lang === "id" ? "Katalog" : "Product"}
-                <br />
-                <span className="text-primary">{lang === "id" ? "Produk" : "Catalog"}</span>
-                <br />
-                {lang === "id" ? "Terlengkap." : "Complete."}
-              </h1>
-              <p className="max-w-lg text-muted-foreground text-lg leading-relaxed">
-                {lang === "id"
-                  ? "Temukan berbagai produk berkualitas mulai dari pakaian, kaos kaki, tas, suvenir, hingga kaos premium. Belanja mudah langsung via WhatsApp."
-                  : "Discover quality products from clothing, socks, bags, souvenirs, to premium t-shirts. Easy shopping directly via WhatsApp."}
-              </p>
-              <div className="flex flex-wrap gap-4 pt-4">
-                <Link
-                  to="/products"
-                  className="bg-primary text-primary-foreground px-8 py-4 font-bold hover:opacity-90 transition-opacity flex items-center gap-2 text-sm uppercase tracking-wider"
-                >
-                  {lang === "id" ? "Lihat Produk" : "View Products"} <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  to="/contact"
-                  className="border border-border text-foreground px-8 py-4 font-bold hover:border-primary hover:text-primary transition-colors flex items-center gap-2 text-sm uppercase tracking-wider"
-                >
-                  <Phone className="w-4 h-4" /> {lang === "id" ? "Hubungi Kami" : "Contact Us"}
-                </Link>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="hidden lg:block"
-            >
-              <img
-                src={heroImage}
-                alt="Product Catalog"
-                width={1920}
-                height={1080}
-                className="w-full h-auto rounded-lg shadow-2xl border border-border"
-              />
-            </motion.div>
-          </div>
-        </div>
-
-        <div className="absolute inset-0 -z-10 opacity-[0.04]"
-          style={{
-            backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
-            backgroundSize: '60px 60px'
-          }}
-        />
-        <div className="absolute top-20 right-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
-      </section>
-
-      {/* Product Categories */}
-      <section className="border-t border-border">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
-          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="space-y-16">
-            <div className="space-y-3">
-              <p className="text-primary font-mono text-sm uppercase tracking-widest">
-                {lang === "id" ? "Kategori Produk" : "Product Categories"}
-              </p>
-              <h2 className="text-3xl md:text-4xl font-black tracking-tight">
-                {lang === "id" ? "Temukan yang Kamu Butuhkan" : "Find What You Need"}
-              </h2>
-            </div>
-
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {CATEGORIES.map((cat, i) => (
-                <motion.div
-                  key={cat.name}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                >
-                  <Link
-                    to={`/products?category=${cat.name}`}
-                    className="block bg-muted/50 border border-border p-8 hover:border-primary/50 hover:bg-muted transition-all group space-y-4"
-                  >
-                    <cat.icon className="w-8 h-8 text-primary" />
-                    <h3 className="text-lg font-bold group-hover:text-primary transition-colors">{cat.name}</h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed">
-                      {lang === "id" ? cat.descId : cat.descEn}
-                    </p>
-                  </Link>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Services */}
-      <section className="border-t border-border">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
-          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="space-y-16">
-            <div className="space-y-3">
-              <p className="text-primary font-mono text-sm uppercase tracking-widest">
-                {lang === "id" ? "Layanan Kami" : "Our Services"}
-              </p>
-              <h2 className="text-3xl md:text-4xl font-black tracking-tight">
-                {lang === "id" ? "Kenapa Belanja di Sini?" : "Why Shop Here?"}
-              </h2>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-px bg-border">
-              {SERVICES.map((svc) => (
-                <motion.div
-                  key={svc.titleId}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  className="bg-background p-10 space-y-4"
-                >
-                  <svc.icon className="w-6 h-6 text-primary" />
-                  <h3 className="text-lg font-bold">{lang === "id" ? svc.titleId : svc.titleEn}</h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">{lang === "id" ? svc.descId : svc.descEn}</p>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="border-t border-border">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center space-y-6">
-          <h2 className="text-3xl font-black tracking-tight">
-            {lang === "id" ? "Tertarik? Yuk Belanja Sekarang!" : "Interested? Start Shopping Now!"}
-          </h2>
-          <p className="text-muted-foreground max-w-md mx-auto">
+      {/* Hero — minimal, centered, generous whitespace */}
+      <section className="relative">
+        <div className="max-w-4xl mx-auto px-6 pt-32 pb-28 text-center space-y-10">
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-xs uppercase tracking-[0.3em] text-muted-foreground"
+          >
+            {lang === "id" ? "Katalog Resmi" : "Official Catalog"}
+          </motion.p>
+          <motion.h1
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.05 }}
+            className="text-5xl md:text-7xl font-light tracking-tight leading-[1.05]"
+          >
+            {lang === "id" ? "Sederhana." : "Simple."}
+            <br />
+            <span className="italic font-serif text-primary">
+              {lang === "id" ? "Berkualitas." : "Crafted."}
+            </span>
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="max-w-xl mx-auto text-muted-foreground text-base md:text-lg leading-relaxed"
+          >
             {lang === "id"
-              ? "Lihat katalog lengkap kami atau hubungi langsung via WhatsApp untuk konsultasi."
-              : "Browse our full catalog or contact us directly via WhatsApp for consultation."}
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
+              ? "Koleksi pakaian dan aksesoris pilihan — dirancang dengan detail, dibuat untuk dipakai setiap hari."
+              : "A curated collection of apparel and accessories — detailed by design, made for everyday wear."}
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.35 }}
+            className="flex flex-wrap items-center justify-center gap-6 pt-2"
+          >
             <Link
               to="/products"
-              className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-10 py-4 font-bold hover:opacity-90 transition-opacity text-sm uppercase tracking-wider"
+              className="group inline-flex items-center gap-2 text-sm tracking-wider uppercase border-b border-foreground pb-1 hover:text-primary hover:border-primary transition-colors"
             >
-              {lang === "id" ? "Lihat Produk" : "View Products"} <ArrowRight className="w-4 h-4" />
+              {lang === "id" ? "Lihat Katalog" : "View Catalog"}
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
             <a
               href="https://api.whatsapp.com/send/?phone=6282245767700&text=Halo%2C%20saya%20tertarik%20dengan%20produk%20Anda"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[hsl(142,70%,45%)] text-white px-10 py-4 font-bold hover:bg-[hsl(142,70%,40%)] transition-colors text-sm uppercase tracking-wider"
+              className="inline-flex items-center gap-2 text-sm tracking-wider uppercase text-muted-foreground hover:text-foreground transition-colors"
             >
               <MessageCircle className="w-4 h-4" /> WhatsApp
             </a>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Ready Products */}
+      <section className="border-t border-border">
+        <div className="max-w-6xl mx-auto px-6 py-24">
+          <div className="flex items-end justify-between mb-12">
+            <div className="space-y-2">
+              <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
+                {lang === "id" ? "Tersedia Sekarang" : "Available Now"}
+              </p>
+              <h2 className="text-3xl md:text-4xl font-light tracking-tight">
+                {lang === "id" ? "Produk Ready" : "Ready Products"}
+              </h2>
+            </div>
+            <Link
+              to="/products"
+              className="hidden sm:inline-flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground hover:text-primary transition-colors"
+            >
+              {lang === "id" ? "Semua" : "All"} <ArrowRight className="w-3 h-3" />
+            </Link>
           </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-border">
+            {READY_PREVIEW.map((item, i) => (
+              <motion.div
+                key={item.name}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08 }}
+                className="group bg-background"
+              >
+                <Link to="/products" className="block">
+                  <div className="aspect-[4/5] bg-muted/40 flex items-center justify-center overflow-hidden">
+                    <span className="font-serif italic text-3xl text-muted-foreground/40 group-hover:text-primary/60 transition-colors">
+                      {item.name.charAt(0)}
+                    </span>
+                  </div>
+                  <div className="p-5 space-y-1.5">
+                    <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+                      {item.category}
+                    </p>
+                    <h3 className="text-sm font-medium group-hover:text-primary transition-colors">
+                      {item.name}
+                    </h3>
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Coming Soon */}
+      <section className="border-t border-border bg-muted/20">
+        <div className="max-w-6xl mx-auto px-6 py-24">
+          <div className="space-y-2 mb-12">
+            <p className="text-xs uppercase tracking-[0.3em] text-primary">
+              {lang === "id" ? "Segera Hadir" : "Coming Soon"}
+            </p>
+            <h2 className="text-3xl md:text-4xl font-light tracking-tight">
+              {lang === "id" ? "Akan Release" : "Next Drop"}
+            </h2>
+          </div>
+
+          <div className="grid sm:grid-cols-3 gap-6">
+            {COMING_PREVIEW.map((item, i) => (
+              <motion.div
+                key={item.name}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="border border-border bg-background p-8 space-y-4"
+              >
+                <span className="inline-block text-[10px] uppercase tracking-[0.25em] text-primary border border-primary/40 px-2 py-1">
+                  {lang === "id" ? "Segera" : "Soon"}
+                </span>
+                <h3 className="text-lg font-medium">{item.name}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {lang === "id" ? item.descId : item.descEn}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="mt-10">
+            <Link
+              to="/products"
+              className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground hover:text-primary transition-colors"
+            >
+              {lang === "id" ? "Lihat semua rencana rilis" : "See all upcoming"}
+              <ArrowRight className="w-3 h-3" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Minimal CTA */}
+      <section className="border-t border-border">
+        <div className="max-w-3xl mx-auto px-6 py-24 text-center space-y-6">
+          <h2 className="text-2xl md:text-3xl font-light tracking-tight">
+            {lang === "id"
+              ? "Punya pertanyaan tentang produk?"
+              : "Have a question about a product?"}
+          </h2>
+          <p className="text-muted-foreground text-sm md:text-base">
+            {lang === "id"
+              ? "Tim kami siap membantu via WhatsApp."
+              : "Our team is ready to help via WhatsApp."}
+          </p>
+          <a
+            href="https://api.whatsapp.com/send/?phone=6282245767700&text=Halo%2C%20saya%20tertarik%20dengan%20produk%20Anda"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm tracking-wider uppercase border-b border-foreground pb-1 hover:text-primary hover:border-primary transition-colors"
+          >
+            <MessageCircle className="w-4 h-4" />
+            {lang === "id" ? "Hubungi via WhatsApp" : "Contact via WhatsApp"}
+          </a>
         </div>
       </section>
     </div>
