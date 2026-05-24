@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
-import { Menu, X, BookOpen, Sun, Moon, Globe } from "lucide-react";
+import { Menu, X, Sun, Moon, Globe } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/src/lib/utils";
 import { useTheme } from "@/src/contexts/ThemeContext";
 import { useLanguage } from "@/src/contexts/LanguageContext";
+import khaiLogo from "@/src/assets/khai-logo.jpg";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -21,9 +22,18 @@ export default function Navbar() {
     <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
-          <Link to="/" className="flex items-center gap-2 text-primary font-black text-xl tracking-tight">
-            <BookOpen className="w-5 h-5" />
-            <span>Sheet Catalog</span>
+          <Link to="/" className="flex items-center gap-2.5 group">
+            <img
+              src={khaiLogo}
+              alt="Khai Apparel logo"
+              className="w-8 h-8 rounded object-cover"
+            />
+            <span className="font-black text-lg tracking-[0.2em] text-foreground group-hover:text-primary transition-colors">
+              KHAI
+            </span>
+            <span className="hidden sm:inline text-[10px] uppercase tracking-[0.3em] text-muted-foreground border-l border-border pl-2.5">
+              Apparel
+            </span>
           </Link>
 
           {/* Desktop Nav */}
