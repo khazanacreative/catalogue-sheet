@@ -68,7 +68,7 @@ export default function Home() {
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <a
-                href="https://api.whatsapp.com/send/?phone=6282245767700&text=Halo%2C%20saya%20tertarik%20dengan%20produk%20Khai%20Apparel"
+                href="https://api.whatsapp.com/send/?phone=6282245767700&text=Halo%2C%20saya%20tertarik%20dengan%20produk%20Khazana%20Apparel"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-sm tracking-wider uppercase text-muted-foreground hover:text-foreground transition-colors"
@@ -87,7 +87,7 @@ export default function Home() {
             <div className="aspect-[4/5] bg-muted/40 overflow-hidden">
               <img
                 src={heroJacket}
-                alt="Khai Apparel jacket"
+                alt="Khazana Apparel jacket"
                 className="w-full h-full object-cover"
                 loading="eager"
               />
