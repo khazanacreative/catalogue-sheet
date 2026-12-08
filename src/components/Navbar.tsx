@@ -4,7 +4,7 @@ import { useState } from "react";
 import { cn } from "@/src/lib/utils";
 import { useTheme } from "@/src/contexts/ThemeContext";
 import { useLanguage } from "@/src/contexts/LanguageContext";
-import khaiLogo from "@/src/assets/khai-logo.jpg";
+import khazanaLogo from "@/src/assets/khazana-logo.jpg";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -24,12 +24,12 @@ export default function Navbar() {
         <div className="flex justify-between h-16 items-center">
           <Link to="/" className="flex items-center gap-2.5 group">
             <img
-              src={khaiLogo}
-              alt="Khai Apparel logo"
+              src={khazanaLogo}
+              alt="Khazana Apparel logo"
               className="w-8 h-8 rounded object-cover"
             />
             <span className="font-black text-lg tracking-[0.2em] text-foreground group-hover:text-primary transition-colors">
-              KHAI
+              KHAZANA
             </span>
             <span className="hidden sm:inline text-[10px] uppercase tracking-[0.3em] text-muted-foreground border-l border-border pl-2.5">
               Apparel

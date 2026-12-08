@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/src/contexts/LanguageContext";
 import { CATALOG_ITEMS } from "@/src/data/catalogProducts";
-import khaiLogo from "@/src/assets/khai-logo.jpg";
+import khazanaLogo from "@/src/assets/khazana-logo.jpg";
 import heroJacket from "@/src/assets/product-parasit.webp";
 
 const READY_PREVIEW = CATALOG_ITEMS.filter((p) => p.status === "ready");
@@ -24,9 +24,9 @@ export default function Home() {
               transition={{ duration: 0.6 }}
               className="flex items-center gap-3"
             >
-              <img src={khaiLogo} alt="Khai Apparel" className="w-12 h-12 rounded object-cover" />
+              <img src={khazanaLogo} alt="Khazana Apparel" className="w-12 h-12 rounded object-cover" />
               <div className="flex items-center gap-3">
-                <span className="font-black text-2xl tracking-[0.25em]">KHAI</span>
+                <span className="font-black text-2xl tracking-[0.25em]">KHAZANA</span>
                 <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground border-l border-border pl-3">
                   Apparel
                 </span>
@@ -51,8 +51,8 @@ export default function Home() {
               className="max-w-md text-muted-foreground text-base md:text-lg leading-relaxed"
             >
               {lang === "id"
-                ? "Apparel & aksesoris asli Khai — topi, kaos kaki, sandal, tas, hingga jaket. Dibuat di Indonesia, dirancang untuk dipakai setiap hari."
-                : "Authentic Khai apparel & accessories — caps, socks, sandals, bags, and jackets. Made in Indonesia, designed for everyday wear."}
+                ? "Apparel & aksesoris asli Khazana — topi, kaos kaki, sandal, tas, hingga jaket. Dibuat di Indonesia, dirancang untuk dipakai setiap hari."
+                : "Authentic Khazana apparel & accessories — caps, socks, sandals, bags, and jackets. Made in Indonesia, designed for everyday wear."}
             </motion.p>
             <motion.div
               initial={{ opacity: 0 }}
@@ -209,11 +209,11 @@ export default function Home() {
       {/* Minimal CTA */}
       <section className="border-t border-border">
         <div className="max-w-3xl mx-auto px-6 py-24 text-center space-y-6">
-          <img src={khaiLogo} alt="Khai Apparel" className="w-12 h-12 rounded object-cover mx-auto" />
+          <img src={khazanaLogo} alt="Khazana Apparel" className="w-12 h-12 rounded object-cover mx-auto" />
           <h2 className="text-2xl md:text-3xl font-light tracking-tight">
             {lang === "id"
-              ? "Punya pertanyaan tentang produk Khai?"
-              : "Questions about Khai products?"}
+              ? "Punya pertanyaan tentang produk Khazana?"
+              : "Questions about Khazana products?"}
           </h2>
           <p className="text-muted-foreground text-sm md:text-base">
             {lang === "id"

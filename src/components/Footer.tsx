@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { MapPin, Phone, Mail, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/src/contexts/LanguageContext";
-import khaiLogo from "@/src/assets/khai-logo.jpg";
+import khazanaLogo from "@/src/assets/khazana-logo.jpg";
 
 const STORE_INFO = {
   address: "Jl. Contoh Alamat No. 123, Kecamatan ABC, Kota XYZ, Jawa Timur 60000",
@@ -21,8 +21,8 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-1 space-y-4">
             <Link to="/" className="flex items-center gap-2.5">
-              <img src={khaiLogo} alt="Khai Apparel" className="w-9 h-9 rounded object-cover" />
-              <span className="font-black text-lg tracking-[0.25em] text-foreground">KHAI</span>
+              <img src={khazanaLogo} alt="Khazana Apparel" className="w-9 h-9 rounded object-cover" />
+              <span className="font-black text-lg tracking-[0.25em] text-foreground">KHAZANA</span>
               <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground border-l border-border pl-2.5">Apparel</span>
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed">
@@ -109,7 +109,7 @@ export default function Footer() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-muted-foreground text-xs font-mono">
-              © {new Date().getFullYear()} Khai Apparel. {lang === "id" ? "Semua hak dilindungi." : "All rights reserved."}
+              © {new Date().getFullYear()} Khazana Apparel. {lang === "id" ? "Semua hak dilindungi." : "All rights reserved."}
             </p>
             <div className="flex gap-6 text-muted-foreground text-xs font-mono">
               <a href="#" className="hover:text-primary transition-colors">Privacy Policy</a>

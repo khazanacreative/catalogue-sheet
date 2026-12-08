@@ -61,7 +61,7 @@ export default function Products() {
             {lang === "id" ? "Katalog" : "Catalog"}
           </p>
           <h1 className="text-4xl font-black tracking-tight">
-            {lang === "id" ? "Produk Khai Apparel" : "Khai Apparel Products"}
+            {lang === "id" ? "Produk Khazana Apparel" : "Khazana Apparel Products"}
           </h1>
         </header>
 
